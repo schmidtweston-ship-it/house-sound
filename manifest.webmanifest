@@ -1,0 +1,14 @@
+{
+  "name": "House Sound — Schmidt Family House",
+  "short_name": "House Sound",
+  "description": "Equal always · Soft Mom · Boom boom. Family studio: listen, make, weird sounds, loops, record, guitar-over.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#2a1a22",
+  "theme_color": "#3a2430",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

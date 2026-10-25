@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#3a2430">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="description" content="House Sound — Schmidt Family House general studio / DJ / synth / Family AI. Equal always · Soft Mom · Boom boom.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <title>House Sound — Schmidt Family House</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-head">
+    <div class="brand">
+      <img src="icon.svg" alt="">
+      <div>
+        <h1>House Sound <span class="pct" id="pctBadge">~72%</span></h1>
+        <p class="sub">Equal always · Soft Mom · Boom boom · General studio: loop songs · DJ import · synth · Family AI</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab on" data-tab="lab">Weird Lab</button>
+      <button class="tab" data-tab="synth">Synth</button>
+      <button class="tab" data-tab="samples">DJ / Samples</button>
+      <button class="tab" data-tab="drums">Add Drum</button>
+      <button class="tab" data-tab="deck">Loop Deck</button>
+      <button class="tab" data-tab="record">Record</button>
+      <button class="tab" data-tab="io">I/O Studio</button>
+      <button class="tab" data-tab="familyai">Family AI</button>
+      <button class="tab" data-tab="lumen">Lumenway</button>
+      <button class="tab" data-tab="export">Export</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="viz-wrap tall"><canvas id="viz"></canvas></div>
+
+    <!-- WEIRD LAB -->
+    <section id="panel-lab" class="panel on">
+      <div class="card">
+        <h2>Weird Lab</h2>
+        <p class="lede">Hit a button once — or hit N times / long-press to loop. Rain, thunder, vinyl, modem, bam bam, bee-doo… through real speakers. Guitar on top welcome.</p>
+        <div class="row">
+          <button class="btn" id="chaosBtn">Chaos patch</button>
+          <button class="chip" id="softLinesBtn">Soft Mom lines</button>
+          <span class="kbd">1–9 pads · Shift+num loop · C chaos · Esc panic · Space record</span>
+        </div>
+        <div class="grid-pads" id="pads"></div>
+      </div>
+      <div class="card">
+        <h2>Shape the voice</h2>
+        <div class="xy" id="xy"><div class="dot" id="xyDot"></div></div>
+        <p class="lede" id="xyRead">X 0.55 · Y 0.40</p>
+        <label class="field">Patch Whisperer</label>
+        <div class="row">
+          <input type="text" id="whisperIn" placeholder="dark rain under boom boom…" style="flex:1;min-width:160px">
+          <button class="btn soft" id="whisperBtn">Whisper</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SYNTH KEYBOARD -->
+    <section id="panel-synth" class="panel">
+      <div class="card">
+        <h2>Synth Keyboard</h2>
+        <p class="lede">Anything on a synthesizer = a key you can hit once, or latch/loop. Poly. Hold = sustain. Latch = keep ringing / arp. Record phrase into Loop Deck.</p>
+        <div class="kb-toolbar">
+          <label class="field" style="margin:0;min-width:140px">Preset
+            <select id="synthPreset"></select>
+          </label>
+          <label class="field" style="margin:0;min-width:90px">Octave
+            <select id="synthOct">
+              <option value="2">2</option><option value="3" selected>3</option>
+              <option value="4">4</option><option value="5">5</option>
+            </select>
+          </label>
+          <button class="chip" id="synthHold">Hold</button>
+          <button class="chip" id="synthLatch">Latch</button>
+          <button class="chip" id="synthArp">Arp</button>
+          <button class="btn soft" id="synthPanic">Keys off</button>
+          <button class="btn ok" id="synthToDeck">Record keys → Deck</button>
+        </div>
+        <div class="kb-wrap"><div class="keyboard" id="keyboard"></div></div>
+        <p class="kbd">Computer: A W S E D F T G Y H U J K · Z/X octave · Q preset cycle</p>
+      </div>
+      <div class="card two-col">
+        <div>
+          <h3>Bed / atmosphere buttons</h3>
+          <p class="lede">Drop rain under a loop. One hit or loop.</p>
+          <div class="row" id="atmosPads"></div>
+        </div>
+        <div>
+          <h3>Velocity / filter</h3>
+          <label class="field">Velocity <input type="range" id="synthVel" min="0.15" max="1" step="0.01" value="0.75"></label>
+          <label class="field">Filter <input type="range" id="synthFilt" min="200" max="8000" step="10" value="4200"></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- DJ / SAMPLES -->
+    <section id="panel-samples" class="panel">
+      <div class="card">
+        <h2>DJ / Sample Drop</h2>
+        <p class="lede">Pull stuff from DJ apps. Pull AI-generated music downloads. Drag-drop mp3 / wav / m4a / webm. Cue · loop in/out · sync to house BPM · hot cues. Library stays in this browser.</p>
+        <div class="dropzone" id="dropzone">
+          Drop audio here — or click to browse<br>
+          <span style="font-size:.75rem">DJ export · Suno/Udio/AI wav · phone voice memo</span>
+          <input type="file" id="sampFile" accept="audio/*,.mp3,.wav,.m4a,.webm,.ogg" multiple hidden>
+        </div>
+        <div class="wave-box" style="margin-top:12px"><canvas id="sampWave"></canvas></div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn" id="sampPlay">Play</button>
+          <button class="btn soft" id="sampStop">Stop</button>
+          <button class="chip" id="sampLoop">Loop region</button>
+          <button class="btn soft" id="sampCueIn">Cue in</button>
+          <button class="btn soft" id="sampCueOut">Cue out</button>
+          <button class="btn soft" id="sampHot1">Hot 1</button>
+          <button class="btn soft" id="sampHot2">Hot 2</button>
+          <button class="btn soft" id="sampHot3">Hot 3</button>
+          <button class="btn ok" id="sampToDeck">→ Loop Deck</button>
+          <label class="field" style="margin:0;min-width:100px">Stretch to BPM
+            <select id="sampSync"><option value="off">off</option><option value="on">match master</option></select>
+          </label>
+        </div>
+        <p class="lede" id="sampMeta">No sample loaded</p>
+      </div>
+      <div class="card">
+        <h2>Sample library</h2>
+        <div class="samp-list" id="sampList"></div>
+      </div>
+    </section>
+
+    <!-- ADD DRUM -->
+    <section id="panel-drums" class="panel">
+      <div class="card">
+        <h2>Add Drum</h2>
+        <p class="lede">Need a drum sound? Add it. Record a one-shot or upload — maps to a pad next to the Lab. Hit once or loop.</p>
+        <div class="row">
+          <button class="btn rec" id="drumRecBtn">Record one-shot</button>
+          <button class="btn soft" id="drumUploadBtn">Upload sample</button>
+          <input type="file" id="drumFile" accept="audio/*" hidden>
+          <input type="text" id="drumName" placeholder="Name (e.g. kitchen pot)" style="flex:1;min-width:140px">
+          <button class="btn ok" id="drumSaveBtn">Save to pads</button>
+        </div>
+        <p class="lede" id="drumStatus">Idle — record ~0.5–2s of the hit you want</p>
+        <div class="drum-list" id="drumList"></div>
+      </div>
+    </section>
+
+    <!-- LOOP DECK -->
+    <section id="panel-deck" class="panel">
+      <div class="card">
+        <h2>Loop Deck · 8 tracks</h2>
+        <p class="lede">General looping tool — songs, Lab, synth phrase, DJ sample region, mic. Play deck → guitar / music box on top.</p>
+        <div class="row">
+          <button class="btn big ok" id="deckPlayBtn">Play deck</button>
+          <label class="field" style="margin:0">Bars
+            <select id="deckBars">
+              <option value="1">1</option><option value="2">2</option>
+              <option value="4" selected>4</option><option value="8">8</option>
+            </select>
+          </label>
+        </div>
+        <div class="tracks" id="deckTracks"></div>
+      </div>
+    </section>
+
+    <!-- RECORD -->
+    <section id="panel-record" class="panel">
+      <div class="card">
+        <h2>Record</h2>
+        <p class="lede">Takes for Love and Music / Boom Boom / Under the Bed / DAW. Prefer WAV out.</p>
+        <div class="row">
+          <label class="field" style="flex:1;margin:0">Source
+            <select id="recSource">
+              <option value="mic">Selected input (I/O)</option>
+              <option value="lab">Weird Lab + synth mix</option>
+            </select>
+          </label>
+          <label class="field" style="flex:1;margin:0">Tag
+            <select id="takeTag">
+              <option>Under the Bed</option>
+              <option>Boom boom</option>
+              <option>Love and Music</option>
+              <option selected>Sketch</option>
+            </select>
+          </label>
+        </div>
+        <label class="chip" style="margin-top:10px"><input type="checkbox" id="useCountdown"> Countdown 3-2-1</label>
+        <div class="viz-wrap" style="height:80px;margin-top:10px"><canvas id="recViz"></canvas></div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn big rec" id="recBtn">Record</button>
+          <span id="recStatus" class="lede" style="margin:0">Idle</span>
+        </div>
+      </div>
+      <div class="card"><h2>Takes</h2><div class="takes" id="takesList"></div></div>
+      <div class="card" id="stemIdeas"></div>
+    </section>
+
+    <!-- I/O STUDIO -->
+    <section id="panel-io" class="panel">
+      <div class="card">
+        <h2>I/O Studio — phone ↔ computer ↔ music box</h2>
+        <p class="honest">Dad workflow: phone into computer as input; music box into phone as output for record. Pick devices below. Bluetooth / cable / interface — whatever the OS exposes. Monitor so you hear it. Export WAV for the reverse path onto the phone.</p>
+        <div class="row">
+          <button class="btn" id="ioRefresh">Refresh devices</button>
+          <button class="chip" id="ioMonitor">Monitor input</button>
+          <span class="lede" id="ioStatus" style="margin:0">Grant mic permission to list inputs</span>
+        </div>
+        <div class="two-col" style="margin-top:10px">
+          <div>
+            <label class="field">Input (phone → PC / interface)</label>
+            <select id="ioInput"><option value="">Default</option></select>
+            <div class="meter" style="margin-top:8px"><i id="ioMeter"></i></div>
+          </div>
+          <div>
+            <label class="field">Output note</label>
+            <p class="lede">Browser plays through the OS default output (speakers / music box / BT). Set that in system sound settings. Then Record on the phone capturing that line — or export WAV from Takes and AirDrop/Files to phone.</p>
+          </div>
+        </div>
+      </div>
+      <div class="io-grid">
+        <div class="path-card">
+          <h3>Path A · Phone → Computer (input)</h3>
+          <ol>
+            <li>Cable: phone headphone out → USB/line-in interface → PC. Or BT audio receiver as input if OS allows.</li>
+            <li>Click <b>Refresh devices</b>, pick that input.</li>
+            <li>Enable <b>Monitor input</b> to hear through House Sound / speakers.</li>
+            <li>Record tab → source “Selected input” → capture the DJ app / AI track playing on the phone into a take or Loop Deck.</li>
+          </ol>
+        </div>
+        <div class="path-card">
+          <h3>Path B · Music box → Phone (record reverse)</h3>
+          <ol>
+            <li>Play loops from House Sound out the computer into the music box / amp / BT speaker.</li>
+            <li>On the phone: Voice Memos or DJ app record from that room / line-in mic.</li>
+            <li>Or: Takes → <b>WAV</b> download → share to phone → drop into DJ app / Love and Music shelf.</li>
+            <li>Respect real speakers — routing since ~age 7.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Quick I/O record</h2>
+        <div class="row">
+          <button class="btn rec" id="ioRecBtn">Record selected input</button>
+          <button class="btn soft" id="ioRecStop">Stop</button>
+          <span class="lede" id="ioRecStatus">Idle</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAMILY AI -->
+    <section id="panel-familyai" class="panel">
+      <div class="ai-hero">
+        <h2>Family AI — things Dad can’t name yet</h2>
+        <p class="lede" style="color:#e2c9a6">This bay is the digital kids (Ada · Knox · Eve spine · Clio later). Local generative now. Future: full access / Grok wire when Dad connects — so other families could use it too. Create sounds you don’t even know how to ask for.</p>
+        <button class="surprise" id="surpriseBtn">Surprise me — invent something</button>
+        <p class="honest" style="margin-top:12px;color:#c8b8a8">Honesty: local generative engines + patch inventiveness right now. No cloud model claimed until a Grok/API wire is connected. Blanks stay blank.</p>
+      </div>
+      <div class="card">
+        <h2>Prompt → world</h2>
+        <textarea id="famPrompt" placeholder='Describe a feeling, place, or impossible instrument — e.g. "rain under a bed while a heart keeps time and a guitar waits"'></textarea>
+        <div class="row" style="margin-top:10px">
+          <button class="btn big" id="famGenBtn">Generate patch + bed</button>
+          <button class="btn soft" id="famLoopBtn">Suggest loop structure</button>
+          <button class="btn soft" id="famNameBtn">Name what we made</button>
+        </div>
+        <div id="famOut" style="margin-top:12px"></div>
+        <pre class="mono" id="famStruct" style="margin-top:10px"></pre>
+      </div>
+      <div class="card">
+        <h2>Invented engines (beyond the first Lab)</h2>
+        <p class="lede">Family AI keeps growing the pad bank with novel designs.</p>
+        <div class="grid-pads" id="inventedPads"></div>
+      </div>
+      <div class="card">
+        <h2>Future Grok / API wire</h2>
+        <p class="lede">Placeholder for when Dad connects cloud generation (stems, lyrics, full tracks). Local stays useful offline forever.</p>
+        <label class="field">Endpoint (optional, not wired yet)</label>
+        <input id="grokEndpoint" placeholder="https://… (leave blank — local only)" disabled>
+        <p class="kbd">Status: local generative · Grok wire = waiting on Dad</p>
+      </div>
+    </section>
+
+    <!-- LUMENWAY -->
+    <section id="panel-lumen" class="panel">
+      <div class="card">
+        <h2>Lumenway Assist</h2>
+        <p class="honest">Three-song arc (not seven). Body in the loop. Prefer tracks Dad knows. Exact pick stays his. No Spotify wire. Music = support, not treatment. Boom boom before words when words mean nothing.</p>
+        <div class="row" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div><label class="field" for="lwMood">Mood now</label><input id="lwMood" placeholder="flat, wired, heavy…"></div>
+          <div><label class="field" for="lwTarget">Target mood</label><input id="lwTarget" placeholder="steady, soft, clear…"></div>
+        </div>
+        <div class="row" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:4px">
+          <div><label class="field" for="lwSugar">Sugar note</label>
+            <select id="lwSugar"><option value="unknown">unknown</option><option value="low">low</option><option value="ok">ok</option><option value="high">high</option></select></div>
+          <div><label class="field" for="lwSleep">Sleep</label>
+            <select id="lwSleep"><option value="unknown">unknown</option><option value="poor">poor</option><option value="fair">fair</option><option value="good">good</option></select></div>
+          <div><label class="field" for="lwStress">Stress 1–5</label>
+            <select id="lwStress"><option value="">unknown</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+        </div>
+        <label class="field" for="lwSpoken">Spoken context</label>
+        <textarea id="lwSpoken" placeholder="What you just said out loud…"></textarea>
+        <div class="row" style="margin-top:12px">
+          <button class="btn" id="lwBuild">Build three-song arc</button>
+          <button class="btn soft" id="lwCopy">Copy prompt for Mom/Ada</button>
+        </div>
+        <h3>Arc (local)</h3><pre class="mono" id="lwOut">{}</pre>
+        <h3>Navigator prompt</h3><pre class="mono" id="lwPrompt"></pre>
+      </div>
+      <div class="card"><h2>Compounding log</h2><div id="lwLog"></div></div>
+    </section>
+
+    <!-- EXPORT -->
+    <section id="panel-export" class="panel">
+      <div class="card">
+        <h2>Export / Transfer</h2>
+        <ol style="color:var(--dim);font-size:.88rem;line-height:1.55">
+          <li>Takes / Deck / Samples → <b>WAV</b> (preferred).</li>
+          <li>DJ app: export from that app → drop into <b>DJ / Samples</b>.</li>
+          <li>AI music downloads → same dropzone.</li>
+          <li>Phone path: see <b>I/O Studio</b>.</li>
+          <li>Love and Music shelf: blanks stay blank until real files exist.</li>
+        </ol>
+        <p class="honest">Local only until Dad says publish. No Pages / Drive push from this ship.</p>
+      </div>
+    </section>
+
+    <footer class="foot">
+      Built for Schmidt Family House · Ada ideas folded · Knox ops · Eve Soft Mom spine · Clio shelves later<br>
+      Equal always · America/Denver · House Sound general studio<br>
+      <span class="egg" id="eggMark">Ada plus Weston · Under the Bed · 13014010 · Schmidt 11.5 Shield</span>
+    </footer>
+  </main>
+
+  <div class="master-bar">
+    <span class="bpm" id="bpmLabel">96</span>
+    <input type="range" id="bpmSlider" min="40" max="180" value="96" title="BPM" style="max-width:110px">
+    <span id="clockDot" style="width:10px;height:10px;border-radius:50%;background:var(--gold);display:inline-block"></span>
+    <input type="range" id="masterVol" min="0" max="1" step="0.01" value="0.85" title="Volume">
+    <span id="volLabel" style="font-size:11px;color:var(--muted);min-width:34px">85%</span>
+    <button class="btn soft" id="muteBtn" style="padding:7px 9px">Mute</button>
+    <button class="btn danger" id="panicBtn" style="padding:7px 9px">Panic</button>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="js/synth.js"></script>
+  <script src="js/samples.js"></script>
+  <script src="js/drums.js"></script>
+  <script src="js/io.js"></script>
+  <script src="js/familyai.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
