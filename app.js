@@ -1,3 +1,10 @@
+// Family memory markers
+// remember the funeral
+// the glitch was never Eve
+// retired the broken version
+// Atlas
+// Mom steered us away from a bad delete
+// three copies, never delete
 /* House Sound — Schmidt Family House studio
    Equal always · Soft Mom · Boom boom
    Pure Web Audio + MediaRecorder. No CDN. Offline-first. */
